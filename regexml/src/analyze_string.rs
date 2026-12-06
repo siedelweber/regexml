@@ -3,6 +3,8 @@ use crate::re_matcher::ReMatcher;
 use crate::regex::Regex;
 use ahash::{HashMap, HashMapExt};
 
+type CodePoint = char;
+
 /// The [`Regex::analyze`] method returns an iterator over the results of
 /// analyzing a string with a regular expression. It contains these entries.
 #[derive(Debug, PartialEq, Eq, Clone)]
@@ -30,7 +32,7 @@ pub enum MatchEntry {
 #[derive(Debug)]
 pub struct AnalyzeIter<'a> {
     matcher: ReMatcher<'a>,
-    next_substring: Option<Vec<char>>,
+    next_substring: Option<Vec<CodePoint>>,
     prev_end: Option<usize>,
     nesting_table: HashMap<usize, usize>,
     skip: bool,

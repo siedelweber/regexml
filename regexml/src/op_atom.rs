@@ -8,15 +8,17 @@ use crate::{
     re_matcher::ReMatcher,
 };
 
+type CodePoint = char;
+
 /// A match against a fixed string of any length, within a regular expression.
 #[derive(Debug, Clone)]
 pub(crate) struct Atom {
-    pub(crate) atom: Vec<char>,
+    pub(crate) atom: Vec<CodePoint>,
     len: usize,
 }
 
 impl Atom {
-    pub(crate) fn new(atom: Vec<char>) -> Self {
+    pub(crate) fn new(atom: Vec<CodePoint>) -> Self {
         Self {
             len: atom.len(),
             atom,

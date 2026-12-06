@@ -11,12 +11,14 @@ use crate::{
     re_program::{ReProgram, OPT_HASBACKREFS, OPT_HASBOL},
 };
 
+type CodePoint = char;
+
 #[derive(Debug)]
 pub(crate) struct ReMatcher<'a> {
     // current program
     pub(crate) program: &'a ReProgram,
     // string being matched against
-    pub(crate) search: Vec<char>,
+    pub(crate) search: Vec<CodePoint>,
 
     case_mapper: CaseMapper,
     // parenthesized subexpressions
@@ -283,7 +285,7 @@ impl<'a> ReMatcher<'a> {
         true
     }
 
-    pub(crate) fn replace(&mut self, replacement: &[char]) -> Result<Vec<char>, Error> {
+    pub(crate) fn replace(&mut self, replacement: &[char]) -> Result<Vec<CodePoint>, Error> {
         // string to return
         let mut result = Vec::new();
 

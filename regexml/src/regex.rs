@@ -6,6 +6,8 @@ use crate::re_flags::ReFlags;
 use crate::re_matcher::ReMatcher;
 use crate::re_program::ReProgram;
 
+type CodePoint = char;
+
 pub use crate::analyze_string::AnalyzeIter;
 pub use crate::re_compiler::Error;
 
@@ -101,7 +103,7 @@ impl Regex {
         self.check_matches_empty_string()?;
 
         let mut matcher = self.matcher(haystack);
-        let replacement: Vec<char> = replacement.chars().collect();
+        let replacement: Vec<CodePoint> = replacement.chars().collect();
         matcher
             .replace(&replacement)
             .map(|chars| chars.into_iter().collect())

@@ -23,6 +23,8 @@ use crate::{
     re_program::{ReProgram, OPT_HASBACKREFS},
 };
 
+type CodePoint = char;
+
 // No flags (nothing special)
 pub(crate) const NODE_NORMAL: u32 = 0;
 // True if top level expr
@@ -32,7 +34,7 @@ pub(crate) struct ReCompiler {
     // Input state for compiling regular expression
 
     // input string
-    pattern: Vec<char>,
+    pattern: Vec<CodePoint>,
     // length of the pattern string
     len: usize,
     // current input index into ac
@@ -87,7 +89,7 @@ impl From<CharacterClassBuilder> for CharacterClassOrBackReference {
 }
 
 impl ReCompiler {
-    pub(crate) fn new(pattern: Vec<char>, re_flags: ReFlags) -> Self {
+    pub(crate) fn new(pattern: Vec<CodePoint>, re_flags: ReFlags) -> Self {
         Self {
             len: pattern.len(),
             pattern,
@@ -374,7 +376,7 @@ impl ReCompiler {
         let mut simple_char;
         let mut positive = true;
         let mut defining_range = false;
-        let mut range_start: Option<char> = None;
+        let mut range_start: Option<CodePoint> = None;
         let mut range_end;
 
         let mut builder = CodePointInversionListBuilder::new();

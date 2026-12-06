@@ -5,6 +5,8 @@ use crate::{
     re_flags::ReFlags,
 };
 
+type CodePoint = char;
+
 pub(crate) const OPT_HASBACKREFS: u32 = 1;
 pub(crate) const OPT_HASBOL: u32 = 2;
 
@@ -17,10 +19,10 @@ pub(crate) struct RegexPrecondition {
 
 #[derive(Debug)]
 pub(crate) struct ReProgram {
-    pub(crate) pattern: Vec<char>,
+    pub(crate) pattern: Vec<CodePoint>,
     pub(crate) operation: Operation,
     pub(crate) flags: ReFlags,
-    pub(crate) prefix: Option<Vec<char>>,
+    pub(crate) prefix: Option<Vec<CodePoint>>,
     pub(crate) initial_char_class: Option<CharacterClass>,
     pub(crate) preconditions: Vec<RegexPrecondition>,
     pub(crate) minimum_length: usize,
@@ -31,7 +33,7 @@ pub(crate) struct ReProgram {
 
 impl ReProgram {
     pub(crate) fn new(
-        pattern: Vec<char>,
+        pattern: Vec<CodePoint>,
         operation: Operation,
         max_parens: Option<usize>,
         flags: ReFlags,
