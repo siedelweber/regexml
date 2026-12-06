@@ -390,6 +390,7 @@ mod tests {
             );
         }
         let preference = Regex::xsd("(a|ab|){1,2}.", "").unwrap();
+        assert_eq!(preference.is_full_match_bounded("abc", 10_000), Ok(true));
         assert_eq!(preference.replace_all("abc", "X"), Ok("X".to_owned()));
         assert_eq!(
             preference.tokenize("abc").unwrap().collect::<Vec<_>>(),
